@@ -307,6 +307,36 @@ const { title = "WIPLabs", description = "Platform Engineering & Mobile Developm
       toggle.textContent = next === 'dark' ? '☀️' : '🌙';
     });
   </script>
+  <script>
+    import { track } from '@vercel/analytics';
+
+    // Outbound click tracking — one delegated listener covers every page
+    function classify(href) {
+      if (href.startsWith('mailto:')) return 'email_click';
+      const host = new URL(href, location.href).hostname;
+      if (host === location.hostname) return null;
+      if (host === 'apps.apple.com') return 'store_click';
+      if (host === 'play.google.com') return 'store_click';
+      if (host === 'cal.com') return 'booking_click';
+      return 'outbound_click';
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest?.('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      const event = classify(href);
+      if (!event) return;
+      const props = { page: location.pathname };
+      if (event === 'store_click') {
+        props.store = href.includes('apple.com') ? 'ios' : 'android';
+        props.app = location.pathname.split('/')[2] || 'home';
+      } else if (event !== 'email_click') {
+        props.target = new URL(href, location.href).hostname;
+      }
+      track(event, props);
+    });
+  </script>
   <Analytics />
   <SpeedInsights />
 </body>
