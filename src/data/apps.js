@@ -1,5 +1,8 @@
+import { syncFromAppStore } from './appStore.js';
+
 // All your apps in one place — edit this file to add/update apps
-// for app icon url, use the https://itunes.apple.com/lookup?id=$app_store_id endpoint to get the official app icon from the App Store 100x100 image (use the "artworkUrl100" field in the response)
+// version, appIcon, updatedAt and rating are refreshed from the App Store at build time
+// (see appStore.js); the values written here are only the fallback if that lookup fails.
 
 export const apps = [
   {
@@ -17,7 +20,7 @@ export const apps = [
     appStoreId: "6754329960",
     appIcon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/9d/1c/129d1c35-b016-ddc0-6ce8-692917d7b0f1/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
     languages: ["Turkish", "English", "Spanish"],
-    version: "1.6",
+    version: "1.16",
     supportEmail: "hello@wiplabs.app",
     hasDataDeletion: false,
     icon: "/icons/trace-order.png",
@@ -38,7 +41,7 @@ export const apps = [
     appStoreId: "6742989209",
     appIcon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/d5/5e/19d55e6e-a968-84f0-57b8-10fc3aefe242/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
     languages: ["English"],
-    version: "1.0",
+    version: "1.1",
     supportEmail: "hello@wiplabs.app",
     hasDataDeletion: false,
     icon: "/icons/bade-daily-list.png",
@@ -51,7 +54,7 @@ export const apps = [
     description: 'Start each day with gratitude. Gratefuly Journal is a beautiful, private journal that helps you build the habit of noticing the good in your life — in just 2 minutes a day. Every day brings a new writing prompt, mood tracking, streaks, and rich media entries with photos, voice recordings, and videos. Everything stays on your device — no account required, no cloud uploads.',
     platform: ['iOS', 'Android'],
     status: 'live',
-    version: '1.3',
+    version: '1.6',
     languages: ['English', 'Turkish', 'Spanish'],
     supportEmail: 'hello@wiplabs.app',
     appIcon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b2/b4/1e/b2b41e1c-19d0-9aec-2c70-41e08b03ec5b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg',
@@ -71,7 +74,7 @@ export const apps = [
       'Hukuk meslekleri sınavlarına yapay zeka destekli hazırlık. Adli Hakimlik ve HMGS başta olmak üzere diğer hukuk meslek sınavları için 5000\'den fazla soru, mevzuat, senaryo modu ve konu analizi içeriyor.',
     platform: ['iOS', 'Android'],
     status: 'live',
-    version: '1.0',
+    version: '1.7',
     languages: ['Turkish'],
     supportEmail: 'hello@wiplabs.app',
     appIcon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ed/70/ab/ed70ab76-8601-d320-80f5-1072f544749b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg',
@@ -120,3 +123,5 @@ export const apps = [
     webUrl: 'https://sgeodigital.com',
   },
 ];
+
+await syncFromAppStore(apps);

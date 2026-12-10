@@ -1,0 +1,26 @@
+name: Daily rebuild
+
+# App versions, icons and ratings are pulled from the App Store at build time
+# (src/data/appStore.js). Rebuilding daily keeps them current after app updates.
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # 07:00 Istanbul
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL secret is not set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Rebuild triggered."

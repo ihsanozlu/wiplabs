@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { apps } from '../../../data/apps.js';
+import { formatUpdated } from '../../../data/appStore.js';
 const app = apps.find(a => a.slug === 'bade-daily-list');
 ---
 
@@ -20,6 +21,16 @@ const app = apps.find(a => a.slug === 'bade-daily-list');
       "price": "0",
       "priceCurrency": "USD"
     },
+    ...(app.version && { "softwareVersion": app.version }),
+    ...(app.rating && {
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": app.rating.value,
+        "ratingCount": app.rating.count,
+        "bestRating": 5,
+        "worstRating": 1
+      }
+    }),
     "url": "https://wiplabs.app/apps/bade-daily-list"
   }}
 >
@@ -159,8 +170,14 @@ const app = apps.find(a => a.slug === 'bade-daily-list');
         </div>
         <div class="meta-item">
           <div class="meta-label">Version</div>
-          <div class="meta-value">{app.version}</div>
+          <div class="meta-value">{app.version}{app.updatedAt && ` · updated ${formatUpdated(app.updatedAt)}`}</div>
         </div>
+        {app.rating && (
+          <div class="meta-item">
+            <div class="meta-label">Rating</div>
+            <div class="meta-value">★ {app.rating.value.toFixed(1)} ({app.rating.count} {app.rating.count === 1 ? 'rating' : 'ratings'}, App Store)</div>
+          </div>
+        )}
       </div>
     </section>
 
