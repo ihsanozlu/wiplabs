@@ -4,10 +4,15 @@ Portfolio and landing site for WIPLabs apps, built with [Astro](https://astro.bu
 
 ## Stack
 
-- **Framework:** Astro 4
+- **Framework:** Astro 7 (requires Node >= 22.23.4, pinned via `engines` in package.json)
 - **Deployment:** Vercel (with `@vercel/analytics` and `@vercel/speed-insights`)
 - **Styling:** Plain CSS inside `.astro` component `<style>` blocks
 - **Fonts:** Syne (headings/labels), system stack (body)
+
+## Whitespace gotcha (Astro 5+)
+
+HTML compression drops the line break between text and an element on the next line, so
+`contact us at:` ⏎ `<a …>` renders as `contact us at:hello@…`. End such lines with `{' '}`.
 
 ## Local dev
 
